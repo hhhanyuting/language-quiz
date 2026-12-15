@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>授受関係トレーニング｜初级日语练习</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft Yahei",sans-serif;padding:16px;background:#f7fafc;color:#222;line-height:1.7}
+main{max-width:640px;margin:0 auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 1px 6px #00000018}
+h1{font-size:22px;margin-bottom:6px;color:#004b8c}
+.subtitle{color:#444;margin-bottom:14px;font-size:15px}
+.goal{background:#e8f4fc;padding:12px;border-radius:8px;margin-bottom:18px}
+.goal b{color:#004b8c}
+.progress{margin-bottom:16px}
+.question{margin:22px 0;padding-bottom:16px;border-bottom:1px solid #e2e8f0}
+.q-title{font-weight:bold;margin-bottom:10px}
+.option{padding:12px 14px;border:1px solid #cbd5e1;border-radius:7px;margin:8px 0;cursor:pointer}
+.option:hover{background:#f0f7ff}
+.option.selected{background:#cce4f8;border-color:#2b7bbd}
+.button-group{margin:20px 0;display:flex;gap:12px;flex-wrap:wrap}
+button{padding:11px 18px;border:none;border-radius:7px;background:#0063b8;color:#fff;font-size:16px;cursor:pointer}
+button.secondary{background:#64748b}
+button:disabled{background:#b4c2d1;cursor:not-allowed}
+.result{margin-top:20px}
+.each-result{margin:14px 0;padding:12px;background:#f8fafc;border-radius:8px}
+.correct{color:#00802b;font-weight:bold}
+.wrong{color:#c02626;font-weight:bold}
+.explain{margin-top:6px;color:#333;font-size:15px}
+.warn{color:#c02626;margin:10px 0}
+footer{margin-top:24px;color:#666;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>授受関係トレーニング</h1>
+<p class="subtitle">初级日语 · 授受动词 もらう・くれる・あげる 自主练习</p>
+<div class="goal">
+<b>学习目标：</b>分清授受三动词的人物方向：
+<ul style="margin-left:18px;margin-top:4px;font-size:15px">
+<li>あげる：我/我方 → 别人（向外给予）</li>
+<li>くれる：别人 → 我/我方（别人给我）</li>
+<li>もらう：我/我方从别人那里得到（索取、收到）</li>
+</ul>
+</div>
+<div class="progress">全部题目（共5题）已作答 <span id="done">0</span> / 5</div>
+
+<div id="qWrap"></div>
+<div class="button-group">
+<button id="submitBtn">交卷</button>
+<button class="secondary" id="wrongBtn" style="display:none">只练错题</button>
+<button class="secondary" id="resetBtn">全部重做</button>
+</div>
+<div id="warnBox" class="warn"></div>
+<div id="resultBox" class="result"></div>
+<footer>共5题，每题1分｜交卷前可以修改选项｜离线可用，无需登录</footer>
+</main>
+
+<script>
+const questions = [
+{
+id:1,
+type:"理解",
+stem:"友達はわたしに本を（  ）。友達が私に本を渡す。",
+opts:["あげた","くれた","もらった","やった"],
+ans:1,
+analysis:"正确：くれた。くれる表示【他人给我/我方】。本句主语朋友，动作流向朋友→我。\nA あげた：是我给别人，方向反了；\nC もらった：主语应该是我，表示我从别人拿到东西；\nD やった不用于人物之间物品授受。"
+},
+{
+id:2,
+type:"理解",
+stem:"わたしは妹にお菓子を（  ）。私が妹に渡す。",
+opts:["くれた","もらった","あげた","いただいた"],
+ans:2,
+analysis:"正确：あげた。あげる代表【我/我方给别人】，我→妹妹。\nA くれた：别人给我；\nB もらった：我从别人处得到；\nD いただく是もらう的尊敬语，此处不需要。"
+},
+{
+id:3,
+type:"日常情境",
+stem:"誕生日に、先生からプレゼントを（  ）。私が先生からもらう。",
+opts:["くれた","あげた","もらった","さしあげた"],
+ans:2,
+analysis:"正确：もらった。もらう含义「从某人处得到某物」，主语是我，我收到老师礼物。\nAくれた主语必须是老师；如果写先生は私にプレゼントをくれた才通顺；\nBあげた我给老师礼物，语义不符合生日场景；\nDさしあげる是あげる自谦，我送给长辈。"
+},
+{
+id:4,
+type:"日常情境",
+stem:"田中さんがわたしの荷物を持って（  ）。田中主动帮我拿行李。",
+opts:["あげて","くれて","もらって","やって"],
+ans:1,
+analysis:"正确：くれて。てくれる：别人为我方做某事。田中（别人）为我做拿行李。\nA てあげる是我为别人做事；\nCてもらう表示请别人做某事，主语应该是我；\nDやって不适合该礼貌场景。"
+},
+{
+id:5,
+type:"迁移新场景",
+stem:"わたしはクラスメイトにノートを（  ）。私が同学借给我，也就是我从同学拿到笔记。",
+opts:["くれた","あげた","もらった","おくった"],
+ans:2,
+analysis:"正确：もらった。本句主语我，动作：我从同学处得到笔记。\nAくれた主语必须同学；\nBあげた代表我把笔记给同学；\nDおくった意思邮寄，语义不对。"
+}
+];
+
+let currentList = [...questions];
+let userAnswers = Array(currentList.length).fill(null);
+
+const qWrap = document.getElementById("qWrap");
+const doneSpan = document.getElementById("done");
+const submitBtn = document.getElementById("submitBtn");
+const wrongBtn = document.getElementById("wrongBtn");
+const resetBtn = document.getElementById("resetBtn");
+const warnBox = document.getElementById("warnBox");
+const resultBox = document.getElementById("resultBox");
+
+function render(){
+qWrap.innerHTML = "";
+resultBox.innerHTML = "";
+warnBox.textContent = "";
+wrongBtn.style.display = "none";
+userAnswers = Array(currentList.length).fill(null);
+doneSpan.textContent="0";
+
+currentList.forEach((q,idx)=>{
+const divQ = document.createElement("div");
+divQ.className="question";
+divQ.innerHTML = `<div class="q-title">第${q.id}题 ${q.type}<br>${q.stem}</div>`;
+const optWrap = document.createElement("div");
+q.opts.forEach((optText,oIdx)=>{
+const optDiv = document.createElement("div");
+optDiv.className="option";
+optDiv.textContent = String.fromCharCode(65+oIdx)+". "+optText;
+optDiv.dataset.o = oIdx;
+optDiv.onclick = ()=>{
+userAnswers[idx]=Number(optDiv.dataset.o);
+Array.from(optWrap.children).forEach(x=>x.classList.remove("selected"));
+optDiv.classList.add("selected");
+updateDone();
+};
+optWrap.appendChild(optDiv);
+});
+divQ.appendChild(optWrap);
+qWrap.appendChild(divQ);
+});
+}
+
+function updateDone(){
+const filled = userAnswers.filter(x=>x!==null).length;
+doneSpan.textContent = filled;
+}
+
+submitBtn.onclick = function(){
+warnBox.textContent="";
+let missIdx = [];
+userAnswers.forEach((ans,i)=>{
+if(ans===null) missIdx.push(i+1);
+});
+if(missIdx.length>0){
+warnBox.textContent=`漏答：第${missIdx.join("、")}题，请补全。`;
+return;
+}
+let score =0;
+let wrongIndexes=[];
+let htmlRes = `<h3>你的得分：`;
+currentList.forEach((q,i)=>{
+const ua = userAnswers[i];
+const isOk = ua===q.ans;
+if(isOk) score++; else wrongIndexes.push(i);
+htmlRes += `<div class="each-result">
+<div>${q.id}题：你的选择 ${String.fromCharCode(65+ua)}。${isOk?"<span class='correct'>回答正确</span>":"<span class='wrong'>回答错误</span>"} 正确答案：${String.fromCharCode(65+q.ans)}</div>
+<div class="explain">解析：${q.analysis.replaceAll("\n","<br>")}</div>
+</div>`;
+});
+htmlRes += `(${score}/${currentList.length})</h3>`;
+resultBox.innerHTML=htmlRes;
+submitBtn.disabled=true;
+
+if(wrongIndexes.length>0){
+wrongBtn.style.display="inline-block";
+wrongBtn.onclick=()=>{
+currentList = wrongIndexes.map(num=>questions[num]);
+render();
+submitBtn.disabled=false;
+};
+}else{
+wrongBtn.style.display="none";
+}
+};
+
+resetBtn.onclick=()=>{
+currentList=[...questions];
+render();
+submitBtn.disabled=false;
+};
+
+render();
+</script>
+</body>
+</html>
